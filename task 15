@@ -1,0 +1,92 @@
+
+import React from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link
+} from "react-router-dom";
+
+function Home() {
+  return (
+    <div style={styles.page}>
+      <h1>Home Page</h1>
+      <p>Welcome to our website!</p>
+      <p>This is the home page of our React application.</p>
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <div style={styles.page}>
+      <h1>About Page</h1>
+      <p>Welcome to the About page.</p>
+      <p>We are learning React Router.</p>
+    </div>
+  );
+}
+
+function Blog() {
+  return (
+    <div style={styles.page}>
+      <h1>Blog Page</h1>
+      <p>Welcome to our Blog!</p>
+      <p>Here you can read our latest articles.</p>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div style={styles.container}>
+
+        <nav style={styles.navbar}>
+          <Link to="/" style={styles.link}>Home</Link>
+          <Link to="/about" style={styles.link}>About</Link>
+          <Link to="/blog" style={styles.link}>Blog</Link>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/blog" element={<Blog />} />
+        </Routes>
+
+      </div>
+    </BrowserRouter>
+  );
+}
+
+const styles = {
+  container: {
+    fontFamily: "Arial",
+    textAlign: "center"
+  },
+
+  navbar: {
+    display: "flex",
+    justifyContent: "center",
+    gap: "30px",
+    padding: "20px",
+    backgroundColor: "#222"
+  },
+
+  link: {
+    color: "white",
+    textDecoration: "none",
+    fontSize: "18px",
+    fontWeight: "bold"
+  },
+
+  page: {
+    padding: "40px",
+    margin: "30px auto",
+    backgroundColor: "#f2f2f2",
+    borderRadius: "10px",
+    maxWidth: "600px"
+  }
+};
+
+export default App;
